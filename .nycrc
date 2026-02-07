@@ -9,19 +9,10 @@
     "ts-node/register",
     "source-map-support/register"
   ],
-  "reporter": [
-    "lcov",
-    "text"
-  ],
-  "extension": [
-    ".ts"
-  ],
-  "include": [
-    "src/**.ts"
-  ],
-  "exclude": [
-    "**/*.d.ts"
-  ],
+  "reporter": ["lcov", "text"],
+  "extension": [".ts"],
+  "include": ["src/**.ts"],
+  "exclude": ["**/*.d.ts"],
   "sourceMap": true,
   "instrument": true,
   "all": true

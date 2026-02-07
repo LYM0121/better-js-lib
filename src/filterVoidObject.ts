@@ -1,5 +1,5 @@
-import is from './is';
-import { AnyObject } from './index';
+import is from "./is";
+import { AnyObject } from "./index";
 
 /** 包括任意值的数组 */
 type AnyArray = any[];
@@ -7,9 +7,9 @@ type AnyArray = any[];
 /** 过滤对象中的空值 */
 function filterVoidObject(
   obj: AnyObject,
-  isValid = function(value: any): boolean {
-    return value !== null && value !== undefined && value !== '';
-  }
+  isValid = function (value: any): boolean {
+    return value !== null && value !== undefined && value !== "";
+  },
 ): AnyObject {
   //用于处理自循环对象
   let oriObj: AnyObject[] = [],

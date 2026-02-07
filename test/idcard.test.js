@@ -4,7 +4,7 @@ import { Idcard } from '../src/index';
 
 describe('解析身份证号', function () {
   var age = Math.floor(
-    (Date.now() - new Date('1994-08-15').getTime()) / 31536000000
+    (Date.now() - new Date('1994-08-15').getTime()) / 31536000000,
   );
 
   describe('从身份证号中得到生日', function () {
@@ -28,7 +28,7 @@ describe('解析身份证号', function () {
     });
     it(`设置了基准时间，"131002199408153611" 应该返回"${age}"`, function () {
       expect(new Idcard('131002199408153611', 1554090947763).getAge()).to.equal(
-        age
+        age,
       );
     });
     it('"110102199901018781" 不是一个合法的身份证号', function () {
@@ -85,9 +85,9 @@ describe('解析身份证号', function () {
         '"' + testIdCard[index] + '" 应该返回 "' + animalSigns[index] + '"',
         function (index) {
           expect(new Idcard(testIdCard[index]).getAnimalSigns()).to.equal(
-            animalSigns[index]
+            animalSigns[index],
           );
-        }.bind(null, index)
+        }.bind(null, index),
       );
     }
 
@@ -135,7 +135,7 @@ describe('解析身份证号', function () {
   describe('"15位"身份证号转换为"18位"', function () {
     it('"131002940815361" 应该返回 "131002199408153611"', function () {
       expect(new Idcard('131002940815361').IDCard15To18()).to.equal(
-        '131002199408153611'
+        '131002199408153611',
       );
     });
     it('"1310029408153611" 应该返回 ""，因为不是"15位"', function () {

@@ -3,9 +3,15 @@ import expect from 'expect.js';
 import { GradientColor } from '../src/index';
 import { colorHex, colorRgb } from '../src/GradientColor';
 
-describe('根据首尾颜色和步长计算出渐变颜色的色值', function() {
+describe('根据首尾颜色和步长计算出渐变颜色的色值', function () {
   it('normal', function () {
-    expect(new GradientColor('#0057A0', '#90D5FF').getColor(5)).to.eql(['rgb(0,87,160)','rgb(29,112,179)', 'rgb(58,137,198)', 'rgb(86,163,217)', 'rgb(115,188,236)']);
+    expect(new GradientColor('#0057A0', '#90D5FF').getColor(5)).to.eql([
+      'rgb(0,87,160)',
+      'rgb(29,112,179)',
+      'rgb(58,137,198)',
+      'rgb(86,163,217)',
+      'rgb(115,188,236)',
+    ]);
   });
 
   it('colorHex 三位色值', function () {

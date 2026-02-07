@@ -1,4 +1,5 @@
 # [better-js-lib](https://github.com/SFTC/better-js-lib)
+
 [![](https://img.shields.io/badge/Powered%20by-jslib%20base-brightgreen.svg)](https://github.com/yanhaijing/jslib-base)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/SFTC/better-js-lib/blob/master/LICENSE)
 [![Build Status](https://travis-ci.org/SFTC/better-js-lib.svg?branch=master)](https://travis-ci.org/SFTC/better-js-lib)
@@ -17,11 +18,12 @@
 - 持续更新，欢迎 issue & RP ~
 
 ## :pill: 兼容性
+
 单元测试保证支持如下环境：
 
-| IE   | CH   | FF   | SF   | OP   | IOS  | Android   | Node  |
-| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ----- |
-| 6+   | 29+ | 55+  | 9+   | 50+  | 9+   | 4+   | 10+ |
+| IE  | CH  | FF  | SF  | OP  | IOS | Android | Node |
+| --- | --- | --- | --- | --- | --- | ------- | ---- |
+| 6+  | 29+ | 55+ | 9+  | 50+ | 9+  | 4+      | 10+  |
 
 **注意：编译代码依赖ES5环境，对于ie6-8需要引入[es5-shim](http://github.com/es-shims/es5-shim/)才可以兼容，可以查看[demo/demo-global.html](./demo/demo-global.html)中的例子**
 
@@ -48,14 +50,15 @@ $ npm install --save better-js-lib
 ```
 
 ```js
-import utils from 'better-js-lib';
+import utils from "better-js-lib";
 // 按需引入函数
-import { is } from 'better-js-lib';
+import { is } from "better-js-lib";
 ```
 
 ## :bookmark_tabs: [文档](./doc/api.md)
 
 ## :kissing_heart: 贡献者指南
+
 首次运行需要先安装依赖
 
 ```bash
@@ -93,7 +96,9 @@ $ npm publish
 [contributors](https://github.com/SFTC/better-js-lib/graphs/contributors)
 
 ## :gear: 更新日志
+
 [CHANGELOG.md](./CHANGELOG.md)
 
 ## :airplane: 计划列表
+
 [TODO.md](./TODO.md)

@@ -1,6 +1,5 @@
-import deepCopy from 'lodash.clonedeep';
-import { AnyObject } from './index';
-
+import deepCopy from "lodash.clonedeep";
+import { AnyObject } from "./index";
 
 /** 需要替换的对象属性名 */
 type ExchangeFields = {
@@ -17,7 +16,10 @@ type ExchangeFields = {
  * @param obj 任意一个对象
  * @param exchangeFields 需要替换的对象属性名
  */
-const exchangeObjectFieldName = (obj: AnyObject, exchangeFields: ExchangeFields): AnyObject => {
+const exchangeObjectFieldName = (
+  obj: AnyObject,
+  exchangeFields: ExchangeFields,
+): AnyObject => {
   const newObj: AnyObject = deepCopy(obj);
   exchangeFields.forEach(({ oldName, newName, handler }): void => {
     if (handler) {

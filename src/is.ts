@@ -2,11 +2,11 @@ var objProto = Object.prototype;
 var owns = objProto.hasOwnProperty;
 var toStr = objProto.toString;
 var symbolValueOf: { (): symbol; call?: any };
-if (typeof Symbol === 'function') {
+if (typeof Symbol === "function") {
   symbolValueOf = Symbol.prototype.valueOf;
 }
 var bigIntValueOf: { (): bigint; call?: any };
-if (typeof BigInt === 'function') {
+if (typeof BigInt === "function") {
   // eslint-disable-next-line no-undef
   bigIntValueOf = BigInt.prototype.valueOf;
 }
@@ -14,13 +14,14 @@ var isActualNaN = function (value: any): boolean {
   return value !== value;
 };
 var NON_HOST_TYPES = {
-  'boolean': 1,
+  boolean: 1,
   number: 1,
   string: 1,
-  undefined: 1
+  undefined: 1,
 };
 
-var base64Regex = /^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{4}|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{2}==)$/;
+var base64Regex =
+  /^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{4}|[A-Za-z0-9+/]{3}=|[A-Za-z0-9+/]{2}==)$/;
 var hexRegex = /^[A-Fa-f0-9]+$/;
 
 interface IsType {
@@ -53,13 +54,15 @@ interface IsType {
   /** 校验 value 的数据类型是否是数组 */
   array: <T = any>(value: any) => value is T[];
   /** 校验 value 是否是一个空的参数数组 */
-  'args-empty': (value: any) => boolean;
+  "args-empty": (value: any) => boolean;
   /** 校验 value 是否是一个空的数组 */
-  'array-empty': (value: any) => value is [];
+  "array-empty": (value: any) => value is [];
   /** 校验 value 是否是一个类数组 */
   arraylike: (value: any) => boolean;
   /** 校验 value 的数据类型是否是对象 */
-  object: <K extends string | number | symbol, T>(value: any) => value is Record<K, T>;
+  object: <K extends string | number | symbol, T>(
+    value: any,
+  ) => value is Record<K, T>;
   /** 校验 value 是否可以被整除 */
   divisibleBy: (value: number, n: number) => boolean;
   /** 校验 value 是否为整数 */
@@ -113,7 +116,7 @@ interface IsType {
   /** 校验 value 是否是一个 HTML 元素节点 */
   element: (value: any) => boolean;
   /** 校验 value 是否是可转化为日期的数字 */
-  'date-valid': (value: any) => boolean;
+  "date-valid": (value: any) => boolean;
   /** 校验 value 的数据类型是否是日期类型 */
   date: (value: any) => value is Date;
   /** 校验 value 的数据类型是否是布尔值 */
@@ -132,16 +135,20 @@ const is: IsType = {
     }
     throw Error(`未获取到该数据【${JSON.stringify(value)}】的类型`);
   },
-  defined: (value): boolean => typeof value !== 'undefined',
+  defined: (value): boolean => typeof value !== "undefined",
   empty: (value): boolean => {
     var type = toStr.call(value);
     var key: string | number | symbol;
 
-    if (type === '[object Array]' || type === '[object Arguments]' || type === '[object String]') {
+    if (
+      type === "[object Array]" ||
+      type === "[object Arguments]" ||
+      type === "[object String]"
+    ) {
       return value.length === 0;
     }
 
-    if (type === '[object Object]') {
+    if (type === "[object Object]") {
       for (key in value) {
         if (owns.call(value, key)) {
           return false;
@@ -153,7 +160,7 @@ const is: IsType = {
     return !value;
   },
   empty2(value): boolean {
-    return is.nil(value) || is.undef(value) || value === '';
+    return is.nil(value) || is.undef(value) || value === "";
   },
   emptyObj(value): value is object {
     if (!is.object(value)) {
@@ -174,7 +181,7 @@ const is: IsType = {
       return false;
     }
 
-    if (type === '[object Object]') {
+    if (type === "[object Object]") {
       for (key in value) {
         if (!is.equal(value[key], other[key]) || !(key in other)) {
           return false;
@@ -188,7 +195,7 @@ const is: IsType = {
       return true;
     }
 
-    if (type === '[object Array]') {
+    if (type === "[object Array]") {
       key = value.length;
       if (key !== other.length) {
         return false;
@@ -202,11 +209,11 @@ const is: IsType = {
       return true;
     }
 
-    if (type === '[object Function]') {
+    if (type === "[object Function]") {
       return value.prototype === other.prototype;
     }
 
-    if (type === '[object Date]') {
+    if (type === "[object Date]") {
       return value.getTime() === other.getTime();
     }
 
@@ -214,70 +221,105 @@ const is: IsType = {
   },
   hosted: (value, host): boolean => {
     var type = typeof host[value];
-    return type === 'object' ? !!host[value] : !NON_HOST_TYPES[type];
+    return type === "object" ? !!host[value] : !NON_HOST_TYPES[type];
   },
   instance: (value, constructor): boolean => value instanceof constructor,
   nil: (value): value is null => value === null,
-  undef: (value): value is undefined => typeof value === 'undefined',
+  undef: (value): value is undefined => typeof value === "undefined",
   args: (value): boolean => {
-    var isStandardArguments = toStr.call(value) === '[object Arguments]';
-    var isOldArguments = !is.array(value) && is.arraylike(value) && is.object(value) && is.fn(value.callee);
+    var isStandardArguments = toStr.call(value) === "[object Arguments]";
+    var isOldArguments =
+      !is.array(value) &&
+      is.arraylike(value) &&
+      is.object(value) &&
+      is.fn(value.callee);
     return isStandardArguments || isOldArguments;
   },
-  'args-empty': (value): boolean => is.args(value) && value.length === 0,
-  array: Array.isArray || ((value): boolean => toStr.call(value) === '[object Array]'),
-  'array-empty': (value): value is [] => is.array(value) && value.length === 0,
-  arraylike: (value: any): boolean => !!value && !is.bool(value)&& owns.call(value, 'length') && isFinite(value.length) && is.number(value.length) && value.length >= 0,
-  bool: (value: any): value is boolean => toStr.call(value) === '[object Boolean]',
-  date: (value: any): value is Date => toStr.call(value) === '[object Date]',
-  'date-valid': (value: any): boolean => is.date(value) && !isNaN(Number(value)),
-  element: (value: any): boolean => value !== undefined
-    && typeof HTMLElement !== 'undefined'
-    && value instanceof HTMLElement
-    && value.nodeType === 1,
-  error: (value: any): value is Error => toStr.call(value) === '[object Error]',
+  "args-empty": (value): boolean => is.args(value) && value.length === 0,
+  array:
+    Array.isArray ||
+    ((value): boolean => toStr.call(value) === "[object Array]"),
+  "array-empty": (value): value is [] => is.array(value) && value.length === 0,
+  arraylike: (value: any): boolean =>
+    !!value &&
+    !is.bool(value) &&
+    owns.call(value, "length") &&
+    isFinite(value.length) &&
+    is.number(value.length) &&
+    value.length >= 0,
+  bool: (value: any): value is boolean =>
+    toStr.call(value) === "[object Boolean]",
+  date: (value: any): value is Date => toStr.call(value) === "[object Date]",
+  "date-valid": (value: any): boolean =>
+    is.date(value) && !isNaN(Number(value)),
+  element: (value: any): boolean =>
+    value !== undefined &&
+    typeof HTMLElement !== "undefined" &&
+    value instanceof HTMLElement &&
+    value.nodeType === 1,
+  error: (value: any): value is Error => toStr.call(value) === "[object Error]",
   fn: (value: any): boolean => {
-    var isAlert = typeof window !== 'undefined' && value === window.alert;
+    var isAlert = typeof window !== "undefined" && value === window.alert;
     if (isAlert) {
       return true;
     }
     var str = toStr.call(value);
-    return str === '[object Function]' || str === '[object GeneratorFunction]' || str === '[object AsyncFunction]';
+    return (
+      str === "[object Function]" ||
+      str === "[object GeneratorFunction]" ||
+      str === "[object AsyncFunction]"
+    );
   },
-  number: (value: any): value is number => toStr.call(value) === '[object Number]',
-  infinite: (value: any): value is number => value === Infinity || value === -Infinity,
-  decimal: (value: any): value is number => is.number(value) && !isActualNaN(value) && !is.infinite(value) && value % 1 !== 0,
+  number: (value: any): value is number =>
+    toStr.call(value) === "[object Number]",
+  infinite: (value: any): value is number =>
+    value === Infinity || value === -Infinity,
+  decimal: (value: any): value is number =>
+    is.number(value) &&
+    !isActualNaN(value) &&
+    !is.infinite(value) &&
+    value % 1 !== 0,
   divisibleBy: (value: number, n: number): boolean => {
     var isDividendInfinite = is.infinite(value);
     var isDivisorInfinite = is.infinite(n);
-    var isNonZeroNumber = is.number(value) && !isActualNaN(value) && is.number(n) && !isActualNaN(n) && n !== 0;
-    return isDividendInfinite || isDivisorInfinite || (isNonZeroNumber && value % n === 0);
+    var isNonZeroNumber =
+      is.number(value) &&
+      !isActualNaN(value) &&
+      is.number(n) &&
+      !isActualNaN(n) &&
+      n !== 0;
+    return (
+      isDividendInfinite ||
+      isDivisorInfinite ||
+      (isNonZeroNumber && value % n === 0)
+    );
   },
-  integer: (value): value is number => is.number(value) && !isActualNaN(value) && value % 1 === 0,
+  integer: (value): value is number =>
+    is.number(value) && !isActualNaN(value) && value % 1 === 0,
   maximum: (value: number, others: any[]): boolean => {
     if (isActualNaN(value)) {
-      throw new TypeError('NaN is not a valid value');
+      throw new TypeError("NaN is not a valid value");
     } else if (!is.arraylike(others)) {
-      throw new TypeError('second argument must be array-like');
+      throw new TypeError("second argument must be array-like");
     }
     var len = others.length;
-  
+
     while (--len >= 0) {
       if (value < others[len]) {
         return false;
       }
     }
-  
+
     return true;
   },
-  minimum:(value: number, others: any[]): boolean => {
+  minimum: (value: number, others: any[]): boolean => {
     if (isActualNaN(value)) {
-      throw new TypeError('NaN is not a valid value');
+      throw new TypeError("NaN is not a valid value");
     } else if (!is.arraylike(others)) {
-      throw new TypeError('second argument must be array-like');
+      throw new TypeError("second argument must be array-like");
     }
     var len = others.length;
-  
+
     while (--len >= 0) {
       if (value > others[len]) {
         return false;
@@ -286,60 +328,86 @@ const is: IsType = {
 
     return true;
   },
-  nan:(value: any): boolean => !is.number(value) || value !== value,
-  even:(value: number): value is number => is.infinite(value) || (is.number(value) && value === value && value % 2 === 0),
-  odd:(value: number): value is number => is.infinite(value) || (is.number(value) && value === value && value % 2 !== 0),
-  ge:(value: number, other: number): boolean => {
+  nan: (value: any): boolean => !is.number(value) || value !== value,
+  even: (value: number): value is number =>
+    is.infinite(value) ||
+    (is.number(value) && value === value && value % 2 === 0),
+  odd: (value: number): value is number =>
+    is.infinite(value) ||
+    (is.number(value) && value === value && value % 2 !== 0),
+  ge: (value: number, other: number): boolean => {
     if (isActualNaN(value) || isActualNaN(other)) {
-      throw new TypeError('NaN is not a valid value');
+      throw new TypeError("NaN is not a valid value");
     }
     return !is.infinite(value) && !is.infinite(other) && value >= other;
   },
-  gt:(value: number, other: number): boolean => {
+  gt: (value: number, other: number): boolean => {
     if (isActualNaN(value) || isActualNaN(other)) {
-      throw new TypeError('NaN is not a valid value');
+      throw new TypeError("NaN is not a valid value");
     }
     return !is.infinite(value) && !is.infinite(other) && value > other;
   },
-  le:(value: number, other: number): boolean => {
+  le: (value: number, other: number): boolean => {
     if (isActualNaN(value) || isActualNaN(other)) {
-      throw new TypeError('NaN is not a valid value');
+      throw new TypeError("NaN is not a valid value");
     }
     return !is.infinite(value) && !is.infinite(other) && value <= other;
   },
-  lt:(value: number, other: number): boolean => {
+  lt: (value: number, other: number): boolean => {
     if (isActualNaN(value) || isActualNaN(other)) {
-      throw new TypeError('NaN is not a valid value');
+      throw new TypeError("NaN is not a valid value");
     }
     return !is.infinite(value) && !is.infinite(other) && value < other;
   },
-  within:(value: number, start: number, finish: number): boolean => {
+  within: (value: number, start: number, finish: number): boolean => {
     if (isActualNaN(value) || isActualNaN(start) || isActualNaN(finish)) {
-      throw new TypeError('NaN is not a valid value');
+      throw new TypeError("NaN is not a valid value");
     } else if (!is.number(value) || !is.number(start) || !is.number(finish)) {
-      throw new TypeError('all arguments must be numbers');
+      throw new TypeError("all arguments must be numbers");
     }
-    var isAnyInfinite = is.infinite(value) || is.infinite(start) || is.infinite(finish);
+    var isAnyInfinite =
+      is.infinite(value) || is.infinite(start) || is.infinite(finish);
     return isAnyInfinite || (value >= start && value <= finish);
   },
-  object: <K extends string | number | symbol, T>(value: any): value is Record<K, T> => toStr.call(value) === '[object Object]',
-  primitive:(value: any): boolean => {
+  object: <K extends string | number | symbol, T>(
+    value: any,
+  ): value is Record<K, T> => toStr.call(value) === "[object Object]",
+  primitive: (value: any): boolean => {
     if (!value) {
       return true;
     }
-    if (typeof value === 'object' || is.object(value) || is.fn(value) || is.array(value)) {
+    if (
+      typeof value === "object" ||
+      is.object(value) ||
+      is.fn(value) ||
+      is.array(value)
+    ) {
       return false;
     }
     return true;
   },
-  hash:(value: any): boolean => is.object(value) && value.constructor === Object && !value.nodeType && !value.setInterval,
-  regexp:(value: any): value is RegExp => toStr.call(value) === '[object RegExp]',
-  string:(value: any): value is string => toStr.call(value) === '[object String]',
-  base64:(value: any): value is string => is.string(value) && (!value.length || base64Regex.test(value)),
-  hex:(value: any): value is string => is.string(value) && (!value.length || hexRegex.test(value)),
-  symbol:(value: any): value is symbol => typeof Symbol === 'function' && toStr.call(value) === '[object Symbol]' && typeof symbolValueOf.call(value) === 'symbol',
+  hash: (value: any): boolean =>
+    is.object(value) &&
+    value.constructor === Object &&
+    !value.nodeType &&
+    !value.setInterval,
+  regexp: (value: any): value is RegExp =>
+    toStr.call(value) === "[object RegExp]",
+  string: (value: any): value is string =>
+    toStr.call(value) === "[object String]",
+  base64: (value: any): value is string =>
+    is.string(value) && (!value.length || base64Regex.test(value)),
+  hex: (value: any): value is string =>
+    is.string(value) && (!value.length || hexRegex.test(value)),
+  symbol: (value: any): value is symbol =>
+    typeof Symbol === "function" &&
+    toStr.call(value) === "[object Symbol]" &&
+    typeof symbolValueOf.call(value) === "symbol",
   // eslint-disable-next-line valid-typeof
-  bigint:(value: any): value is bigint => typeof BigInt === 'function' && toStr.call(value) === '[object BigInt]' && typeof bigIntValueOf.call(value) === 'bigint'
+  bigint: (value: any): value is bigint =>
+    typeof BigInt === "function" &&
+    toStr.call(value) === "[object BigInt]" &&
+    typeof bigIntValueOf.call(value) === "bigint",
 };
 
 export default is;

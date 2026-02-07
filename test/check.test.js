@@ -2,9 +2,10 @@ import expect from 'expect.js';
 
 import { check } from '../src/index';
 
-const { checkCnString, checkIDCard, checkMail, checkPhone, checkTelephone } = check;
+const { checkCnString, checkIDCard, checkMail, checkPhone, checkTelephone } =
+  check;
 
-describe('校验工具', function() {
+describe('校验工具', function () {
   describe('校验字符串是否都是中文', function () {
     it('"这是一段文字" 是一段中文字符串', function () {
       expect(checkCnString('这是一段文字')).to.be.ok();

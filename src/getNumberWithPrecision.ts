@@ -9,7 +9,8 @@ const getNumberWithPrecision = (
   precision: number = 2,
   needUnit: boolean = false,
 ): string => {
-  const realValue = precision >= 0 ? (value * 100).toFixed(precision) : `${value}`;
+  const realValue =
+    precision >= 0 ? (value * 100).toFixed(precision) : `${value}`;
   return needUnit ? `${realValue}%` : realValue;
 };
 

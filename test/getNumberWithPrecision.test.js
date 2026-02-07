@@ -2,7 +2,7 @@ import expect from 'expect.js';
 
 import { getNumberWithPrecision } from '../src/index';
 
-describe('将数字转为百分比格式', function() {
+describe('将数字转为百分比格式', function () {
   it('normal', function () {
     expect(getNumberWithPrecision(0.126)).to.equal('12.60');
   });

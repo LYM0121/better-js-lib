@@ -1,4 +1,4 @@
-import { AnyObject } from './index';
+import { AnyObject } from "./index";
 
 interface CopyedObjsType {
   target: AnyObject;
@@ -11,10 +11,14 @@ interface CopyedObjsType {
  * @param {Array} handleArr 需要被处理的字段
  * @param {Function} handler 处理函数
  */
-function batchHandleObjectFields(target: any, handleArr: string[], handler: (arg0: any) => any): AnyObject {
+function batchHandleObjectFields(
+  target: any,
+  handleArr: string[],
+  handler: (arg0: any) => any,
+): AnyObject {
   let copyedObjs: CopyedObjsType[] = []; //此数组解决了循环引用和相同引用的问题，它存放已经递归到的目标对象
   function _deepCopy(target: AnyObject, needHandler = false): AnyObject {
-    if (typeof target !== 'object' || !target) {
+    if (typeof target !== "object" || !target) {
       return needHandler ? handler(target) : target;
     }
     for (let i = 0; i < copyedObjs.length; i++) {
@@ -35,7 +39,10 @@ function batchHandleObjectFields(target: any, handleArr: string[], handler: (arg
         return;
       }
 
-      if ((typeof target[key] !== 'object' || !target[key]) && handleArr.includes(key)) {
+      if (
+        (typeof target[key] !== "object" || !target[key]) &&
+        handleArr.includes(key)
+      ) {
         obj[key] = _deepCopy(target[key], true);
       } else {
         obj[key] = _deepCopy(target[key]);

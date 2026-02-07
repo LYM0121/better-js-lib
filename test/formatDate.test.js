@@ -3,11 +3,17 @@ import dayjs from 'dayjs';
 
 import { formatDate } from '../src/index';
 
-const { formatTimeNum, format, formatSeconds, getDayZeroTm, dayjs: fnDayjs } = formatDate;
+const {
+  formatTimeNum,
+  format,
+  formatSeconds,
+  getDayZeroTm,
+  dayjs: fnDayjs,
+} = formatDate;
 
 describe('formatTimeNum 方法会将 10 以下的数字回转换成一个在数字前面加 0 的字符串', function () {
   for (var i = 0; i < 10; i++) {
-    (function(i) {
+    (function (i) {
       it('输入 ' + i + ' 应该输出 "0' + i + '"', function () {
         expect(formatTimeNum(i)).to.equal('0' + i);
       });
@@ -18,9 +24,11 @@ describe('formatTimeNum 方法会将 10 以下的数字回转换成一个在数�
   });
 });
 
-describe('使用 format 格式化时间', function() {
+describe('使用 format 格式化时间', function () {
   it('输入 format(new Date("2019-01-01 08:00:00"), "YYYY-MM-DD HH:mm:ss") 会输出 2019-01-01 08:00:00', function () {
-    expect(format(new Date('2019-01-01 08:00:00'), 'YYYY-MM-DD HH:mm:ss')).to.equal('2019-01-01 08:00:00');
+    expect(
+      format(new Date('2019-01-01 08:00:00'), 'YYYY-MM-DD HH:mm:ss'),
+    ).to.equal('2019-01-01 08:00:00');
   });
 });
 
@@ -39,13 +47,16 @@ describe('使用 getDayZeroTm 获取指定日期的零点时间戳', function ()
   it('输入 getDayZeroTm(' + examDateStr + ', s) 会输出 ' + tm, function () {
     expect(getDayZeroTm(examDateStr, 's')).to.equal(tm / 1000);
   });
-  it('输入 getDayZeroTm(' + examDateStr + ') 会输出 dayjs 对象' + tm, function () {
-    expect(dayjs(tm).isSame(getDayZeroTm(examDateStr))).to.equal(true);
-  });
+  it(
+    '输入 getDayZeroTm(' + examDateStr + ') 会输出 dayjs 对象' + tm,
+    function () {
+      expect(dayjs(tm).isSame(getDayZeroTm(examDateStr))).to.equal(true);
+    },
+  );
 });
 
 describe('使用 dayjs 方法来实例化一个 dayjs 对象', function () {
-  it('输入 dayjs() 返回一个 当前时间的 dayjs 对象', function() {
+  it('输入 dayjs() 返回一个 当前时间的 dayjs 对象', function () {
     expect(fnDayjs().isSame(dayjs())).to.equal(true);
   });
 });

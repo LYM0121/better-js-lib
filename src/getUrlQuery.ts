@@ -1,4 +1,4 @@
-import { AnyObject } from './index';
+import { AnyObject } from "./index";
 
 /**
  * 从地址中解析出所有的参数
@@ -27,31 +27,28 @@ function getAllQueryJson(url: string): AnyObject {
  */
 function getUrlQuery(key?: string, url?: string): string | AnyObject | null {
   // 校验是否存在 url
-  var urlFlag = url && typeof url === 'string';
+  var urlFlag = url && typeof url === "string";
 
-  var queryString = '';
+  var queryString = "";
   if (urlFlag) {
-
     if (!key) {
       return getAllQueryJson(url as string);
     }
 
-    queryString = (url as string).split('?')[1];
+    queryString = (url as string).split("?")[1];
   } else {
-
     if (!key) {
       return getAllQueryJson(window.location.href);
     }
 
     var _search = window.location.search;
-  
+
     //key 存在先通过 search 取值如果取不到就通过 hash 来取
-    queryString = _search.substr(1) || window.location.hash.split('?')[1];
+    queryString = _search.substr(1) || window.location.hash.split("?")[1];
   }
 
-
   if (queryString) {
-    var reg = new RegExp('(^|&)' + key + '=([^&]*)(&|$)', 'i');
+    var reg = new RegExp("(^|&)" + key + "=([^&]*)(&|$)", "i");
     var r = queryString.match(reg);
     if (r != null) {
       return decodeURIComponent(r[2]);

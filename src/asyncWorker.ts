@@ -23,7 +23,7 @@ export default class AsyncWorker {
     this.worker = new this.currentWorker();
     this.worker.postMessage({
       file: this.file,
-      options: this.options
+      options: this.options,
     });
     this.worker.onmessage = (e: { data: any }): void => {
       this.callback(e.data);

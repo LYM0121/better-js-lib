@@ -2,7 +2,7 @@ import expect from 'expect.js';
 
 import { isEmpty } from '../src/index';
 
-describe('判断是否为空', function() {
+describe('判断是否为空', function () {
   it('判断空字符串', function () {
     expect(isEmpty('')).to.be.ok();
   });
